@@ -3,6 +3,7 @@ package com.validiary.controller;
 import com.validiary.entity.User;
 import com.validiary.repository.DocumentRepository;
 import com.validiary.repository.UserRepository;
+import com.validiary.service.FileStorageService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -29,6 +30,9 @@ class DocumentControllerRbacTest {
 
     @Mock
     private UserRepository userRepository;
+
+    @Mock
+    private FileStorageService fileStorageService;
 
     @InjectMocks
     private DocumentController documentController;

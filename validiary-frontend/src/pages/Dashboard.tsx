@@ -2,9 +2,10 @@ import toast from 'react-hot-toast';
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/axiosInstance';
-import { FileText, LogOut, Plus, X, Calendar, Hash, Tag, Upload, Eye, Search, Trash2, LayoutGrid, Edit3, AlertCircle, CheckCircle2, Clock, EyeOff, Activity, ShieldAlert, Loader2, User, Share2, Copy, ShieldCheck, ChevronDown, Users, Bell, CheckCheck } from 'lucide-react';
+import { FileText, LogOut, Plus, X, Calendar, Hash, Tag, Upload, Eye, Search, Trash2, LayoutGrid, Edit3, AlertCircle, CheckCircle2, Clock, EyeOff, Activity, ShieldAlert, Loader2, User, Share2, Copy, ShieldCheck, ChevronDown, Users, Bell, CheckCheck, ExternalLink } from 'lucide-react';
 import Logo from '../components/Logo';
 import ThemeToggle from '../components/ThemeToggle';
+import { isPdfUrl } from '../utils/media';
 import { motion, AnimatePresence } from 'framer-motion';
 import Tesseract from 'tesseract.js';
 
@@ -804,12 +805,36 @@ const Dashboard: React.FC = () => {
               >
                 <X size={32} />
               </button>
-              <img
-                src={previewUrl}
-                alt="Document"
-                className="max-h-[80vh] rounded-3xl shadow-2xl border-2 border-white/20 object-contain"
-                onClick={(e) => e.stopPropagation()}
-              />
+              {isPdfUrl(previewUrl) ? (
+                <div
+                  className="w-full bg-white dark:bg-[#18181b] rounded-3xl shadow-2xl border border-neutral-200 dark:border-[#27272a] overflow-hidden"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="flex items-center justify-between px-5 py-3 border-b border-neutral-200 dark:border-[#27272a] bg-neutral-50 dark:bg-zinc-900">
+                    <span className="text-sm font-bold text-neutral-900 dark:text-zinc-100">PDF Document Preview</span>
+                    <a
+                      href={previewUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#002366] hover:bg-[#001a4d] dark:bg-[#2563eb] dark:hover:bg-[#1d4ed8] text-white transition-colors"
+                    >
+                      <ExternalLink size={14} /> Open / Download PDF
+                    </a>
+                  </div>
+                  <iframe
+                    src={previewUrl}
+                    title="Document PDF Preview"
+                    className="w-full h-[75vh] bg-white"
+                  />
+                </div>
+              ) : (
+                <img
+                  src={previewUrl}
+                  alt="Document"
+                  className="max-h-[80vh] rounded-3xl shadow-2xl border-2 border-white/20 object-contain"
+                  onClick={(e) => e.stopPropagation()}
+                />
+              )}
             </motion.div>
           </motion.div>
         )}

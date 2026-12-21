@@ -4,19 +4,13 @@ import com.validiary.entity.User;
 import com.validiary.model.Document;
 import com.validiary.repository.DocumentRepository;
 import com.validiary.repository.UserRepository;
+import com.validiary.service.FileStorageService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.security.Principal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -33,14 +27,14 @@ public class DocumentController {
 
     private static final String VIEWER_FORBIDDEN_MESSAGE = "Viewers do not have permission to modify documents.";
 
-    @Value("${APP_BASE_URL:http://localhost:8080}")
-    private String appBaseUrl;
-
     @Autowired
     private DocumentRepository documentRepository;
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private FileStorageService fileStorageService;
 
     private User findAuthenticatedUser(Principal principal) {
         if (principal == null) {
@@ -56,21 +50,6 @@ public class DocumentController {
                     .body(Map.of("error", VIEWER_FORBIDDEN_MESSAGE));
         }
         return null;
-    }
-
-    private String storeUploadedFile(MultipartFile file) throws IOException {
-        if (file == null || file.isEmpty()) {
-            return null;
-        }
-        String uploadDir = "uploads/";
-        File dir = new File(uploadDir);
-        if (!dir.exists()) {
-            dir.mkdirs();
-        }
-        String fileName = System.currentTimeMillis() + "_" + file.getOriginalFilename();
-        Path filePath = Paths.get(uploadDir + fileName);
-        Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
-        return appBaseUrl + "/uploads/" + fileName;
     }
 
     @PostMapping("/add-document")
@@ -93,7 +72,7 @@ public class DocumentController {
                 return forbidden;
             }
 
-            String imageUrl = storeUploadedFile(file);
+            String imageUrl = (file != null && !file.isEmpty()) ? fileStorageService.uploadFile(file) : null;
 
             Document doc = new Document();
             doc.setDocumentType(documentType);
@@ -148,8 +127,14 @@ public class DocumentController {
                 return forbidden;
             }
 
-            if (!documentRepository.existsById(id)) {
+            Optional<Document> docOptional = documentRepository.findById(id);
+            if (docOptional.isEmpty()) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "Document not found"));
+            }
+
+            Document doc = docOptional.get();
+            if (doc.getImageUrl() != null && !doc.getImageUrl().isBlank()) {
+                fileStorageService.deleteFile(doc.getImageUrl());
             }
 
             documentRepository.deleteById(id);
@@ -188,8 +173,11 @@ public class DocumentController {
             doc.setExpiryDate(expiryDate);
             doc.setCategory(category);
 
-            String newImageUrl = storeUploadedFile(file);
-            if (newImageUrl != null) {
+            if (file != null && !file.isEmpty()) {
+                String newImageUrl = fileStorageService.uploadFile(file);
+                if (doc.getImageUrl() != null && !doc.getImageUrl().isBlank()) {
+                    fileStorageService.deleteFile(doc.getImageUrl());
+                }
                 doc.setImageUrl(newImageUrl);
             }
 

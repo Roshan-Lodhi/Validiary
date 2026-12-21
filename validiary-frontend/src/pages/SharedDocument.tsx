@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import api from '../api/axiosInstance';
-import { ShieldCheck, FileText, Hash, Calendar, AlertCircle, Loader2, EyeOff } from 'lucide-react';
+import { ShieldCheck, FileText, Hash, Calendar, AlertCircle, Loader2, EyeOff, ExternalLink } from 'lucide-react';
 import Logo from '../components/Logo';
 import ThemeToggle from '../components/ThemeToggle';
+import { isPdfUrl } from '../utils/media';
 import { motion } from 'framer-motion';
 
 interface SharedDoc {
@@ -126,9 +127,30 @@ const SharedDocument: React.FC = () => {
           </div>
 
           {document.imageUrl ? (
-            <div className="mt-8 rounded-3xl overflow-hidden border-4 border-gray-50 dark:border-[#27272a] shadow-md">
-              <img src={document.imageUrl} alt={document.documentType} className="w-full object-contain max-h-[60vh]" />
-            </div>
+            isPdfUrl(document.imageUrl) ? (
+              <div className="mt-8 rounded-3xl overflow-hidden border-2 border-gray-100 dark:border-[#27272a] shadow-md bg-white dark:bg-zinc-900">
+                <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100 dark:border-[#27272a] bg-gray-50 dark:bg-zinc-900">
+                  <span className="text-sm font-bold text-gray-800 dark:text-zinc-100">PDF Document</span>
+                  <a
+                    href={document.imageUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#002366] hover:bg-[#001a4d] dark:bg-[#2563eb] dark:hover:bg-[#1d4ed8] text-white transition-colors"
+                  >
+                    <ExternalLink size={14} /> Open / Download PDF
+                  </a>
+                </div>
+                <iframe
+                  src={document.imageUrl}
+                  title={document.documentType}
+                  className="w-full h-[65vh] bg-white"
+                />
+              </div>
+            ) : (
+              <div className="mt-8 rounded-3xl overflow-hidden border-4 border-gray-50 dark:border-[#27272a] shadow-md">
+                <img src={document.imageUrl} alt={document.documentType} className="w-full object-contain max-h-[60vh]" />
+              </div>
+            )
           ) : (
             <div className="mt-8 bg-gray-50 dark:bg-zinc-900 rounded-3xl border-2 border-dashed border-gray-200 dark:border-[#27272a] p-12 flex flex-col items-center justify-center text-gray-400 dark:text-zinc-500">
               <EyeOff size={48} className="mb-4 opacity-50" />
