@@ -7,6 +7,8 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import SharedDocument from './pages/SharedDocument';
 import FamilySettings from './pages/FamilySettings';
+import ReadinessHub from './pages/ReadinessHub';
+import VaultSimulatorPage from './pages/VaultSimulatorPage';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 
 const AppContent: React.FC = () => {
@@ -36,6 +38,8 @@ const AppContent: React.FC = () => {
         <Route path="/signup" element={<Register />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/readiness" element={<ReadinessHub />} />
+        <Route path="/simulator" element={<VaultSimulatorPage />} />
         <Route path="/shared/:token" element={<SharedDocument />} />
         <Route path="/family" element={<FamilySettings />} />
       </Routes>

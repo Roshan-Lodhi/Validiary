@@ -2,7 +2,7 @@ import toast from 'react-hot-toast';
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/axiosInstance';
-import { FileText, LogOut, Plus, X, Calendar, Hash, Tag, Upload, Eye, Search, Trash2, LayoutGrid, Edit3, AlertCircle, CheckCircle2, Clock, EyeOff, Activity, ShieldAlert, Loader2, User, Share2, Copy, ShieldCheck, ChevronDown, Users, Bell, CheckCheck, ExternalLink } from 'lucide-react';
+import { FileText, LogOut, Plus, X, Calendar, Hash, Tag, Upload, Eye, Search, Trash2, LayoutGrid, Edit3, AlertCircle, CheckCircle2, Clock, EyeOff, Activity, ShieldAlert, Loader2, User, Share2, Copy, ShieldCheck, ChevronDown, Users, Bell, CheckCheck, ExternalLink, SlidersHorizontal } from 'lucide-react';
 import Logo from '../components/Logo';
 import ThemeToggle from '../components/ThemeToggle';
 import { isPdfUrl } from '../utils/media';
@@ -608,29 +608,48 @@ const Dashboard: React.FC = () => {
               )}
             </div>
 
-            <div className="flex-1 bg-indigo-50/50 dark:bg-zinc-900 p-4 rounded-2xl border border-indigo-100/50 dark:border-[#27272a]">
-              <h4 className="text-indigo-700 dark:text-zinc-100 font-black text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
-                <Activity size={16} /> AI Suggestions
-              </h4>
-              {vaultHealth.missingDocs.length === 0 ? (
-                <p className="text-sm text-indigo-600 dark:text-zinc-300 font-medium">Your vault looks complete!</p>
-              ) : (
-                <div>
-                  <p className="text-xs text-indigo-500 dark:text-zinc-400 font-bold mb-2">
-                    Consider uploading missing documents:
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {vaultHealth.missingDocs.map((doc, idx) => (
-                      <span
-                        key={idx}
-                        className="text-xs bg-indigo-100 dark:bg-zinc-800 text-indigo-700 dark:text-zinc-200 px-2.5 py-1 rounded-lg font-bold border border-transparent dark:border-[#27272a]"
-                      >
-                        + Add {doc}
-                      </span>
-                    ))}
+            <div className="flex-1 bg-indigo-50/50 dark:bg-zinc-900 p-4 rounded-2xl border border-indigo-100/50 dark:border-[#27272a] flex flex-col justify-between gap-3">
+              <div>
+                <h4 className="text-indigo-700 dark:text-zinc-100 font-black text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+                  <Activity size={16} /> AI Suggestions
+                </h4>
+                {vaultHealth.missingDocs.length === 0 ? (
+                  <p className="text-sm text-indigo-600 dark:text-zinc-300 font-medium">Your vault looks complete!</p>
+                ) : (
+                  <div>
+                    <p className="text-xs text-indigo-500 dark:text-zinc-400 font-bold mb-2">
+                      Consider uploading missing documents:
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {vaultHealth.missingDocs.map((doc, idx) => (
+                        <span
+                          key={idx}
+                          className="text-xs bg-indigo-100 dark:bg-zinc-800 text-indigo-700 dark:text-zinc-200 px-2.5 py-1 rounded-lg font-bold border border-transparent dark:border-[#27272a]"
+                        >
+                          + Add {doc}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
+
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-indigo-100/70 dark:border-[#27272a]">
+                <button
+                  type="button"
+                  onClick={() => navigate('/readiness')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black bg-[#002366] hover:bg-[#001a4d] dark:bg-[#2563eb] dark:hover:bg-[#1d4ed8] text-white transition-colors shadow-sm"
+                >
+                  <ShieldCheck size={14} /> Readiness Hub
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/simulator')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black bg-white dark:bg-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-700 text-[#002366] dark:text-zinc-100 border border-slate-200 dark:border-[#27272a] transition-colors"
+                >
+                  <SlidersHorizontal size={14} /> What-If Simulator
+                </button>
+              </div>
             </div>
           </div>
         </div>
