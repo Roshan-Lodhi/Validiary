@@ -20,6 +20,8 @@ public class Notification {
     private String title;
     private String message;
     private String type;
+    private String intervalType;
     private boolean isRead = false;
+    private boolean dismissedFromInApp = false;
     private LocalDateTime createdAt = LocalDateTime.now();
 }

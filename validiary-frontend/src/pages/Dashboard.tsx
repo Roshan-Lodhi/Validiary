@@ -71,7 +71,7 @@ const Dashboard: React.FC = () => {
   const [isGeneratingLink, setIsGeneratingLink] = useState(false);
 
   const navigate = useNavigate();
-  const categories = ['Personal', 'Vehicle', 'Business', 'Health'];
+  const categories = ['Personal', 'Vehicle', 'Business', 'Health', 'Education', 'Finance'];
 
   const [currentUser, setCurrentUser] = useState<any>(null);
 

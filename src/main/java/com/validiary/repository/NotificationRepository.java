@@ -10,4 +10,5 @@ import java.util.List;
 public interface NotificationRepository extends MongoRepository<Notification, String> {
     List<Notification> findByUserIdInOrderByCreatedAtDesc(List<String> userIds);
     boolean existsByUserIdAndDocumentIdAndType(String userId, String documentId, String type);
+    boolean existsByUserIdAndDocumentIdAndIntervalType(String userId, String documentId, String intervalType);
 }
