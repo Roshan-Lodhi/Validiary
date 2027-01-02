@@ -9,6 +9,7 @@ import SharedDocument from './pages/SharedDocument';
 import FamilySettings from './pages/FamilySettings';
 import ReadinessHub from './pages/ReadinessHub';
 import VaultSimulatorPage from './pages/VaultSimulatorPage';
+import RemindersPage from './pages/RemindersPage';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 
 const AppContent: React.FC = () => {
@@ -40,6 +41,7 @@ const AppContent: React.FC = () => {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/readiness" element={<ReadinessHub />} />
         <Route path="/simulator" element={<VaultSimulatorPage />} />
+        <Route path="/reminders" element={<RemindersPage />} />
         <Route path="/shared/:token" element={<SharedDocument />} />
         <Route path="/family" element={<FamilySettings />} />
       </Routes>

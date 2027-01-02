@@ -2,7 +2,7 @@ import toast from 'react-hot-toast';
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/axiosInstance';
-import { FileText, LogOut, Plus, X, Calendar, Hash, Tag, Upload, Eye, Search, Trash2, LayoutGrid, Edit3, AlertCircle, CheckCircle2, Clock, EyeOff, Activity, ShieldAlert, Loader2, User, Share2, Copy, ShieldCheck, ChevronDown, Users, Bell, CheckCheck, ExternalLink, SlidersHorizontal } from 'lucide-react';
+import { FileText, LogOut, Plus, X, Calendar, Hash, Tag, Upload, Eye, Search, Trash2, LayoutGrid, Edit3, AlertCircle, CheckCircle2, Clock, EyeOff, Activity, ShieldAlert, Loader2, User, Share2, Copy, ShieldCheck, ChevronDown, Users, Bell, CheckCheck, ExternalLink, SlidersHorizontal, AlarmClock } from 'lucide-react';
 import Logo from '../components/Logo';
 import ThemeToggle from '../components/ThemeToggle';
 import { isPdfUrl } from '../utils/media';
@@ -648,6 +648,13 @@ const Dashboard: React.FC = () => {
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black bg-white dark:bg-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-700 text-[#002366] dark:text-zinc-100 border border-slate-200 dark:border-[#27272a] transition-colors"
                 >
                   <SlidersHorizontal size={14} /> What-If Simulator
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/reminders')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black bg-white dark:bg-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-700 text-[#002366] dark:text-zinc-100 border border-slate-200 dark:border-[#27272a] transition-colors"
+                >
+                  <AlarmClock size={14} /> Reminders
                 </button>
               </div>
             </div>
